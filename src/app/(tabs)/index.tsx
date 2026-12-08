@@ -1,16 +1,32 @@
-import { Image, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { HOME_USER } from '../../../constants/data';
+import { icons } from '../../../constants/icons';
 import image from '../../../constants/image';
 
 export default function Index() {
   return (
-    <SafeAreaView className="fex-1 bg-background p-5">
-      <View className="p-5 ">
-        <View className=" tabs-active p-5">
-          <Image source={image.avatar} className="home-avatar" />
-        </View>
+    <SafeAreaView className="flex-1 bg-background p-5">
+      <View className="p-4">
+        <View className="home-header p-3">
+          <View className="home-user ">
+            <Image
+              source={image.avatar}
 
-        <View className="bg-red-500 size-10"></View>
+              style={{ width: 70, height: 70 }}
+            />
+            <Text className="home-user-name">{HOME_USER.name}</Text>
+          </View>
+
+          <Image
+            source={icons.add}
+            style={{ width: 40, height: 40 }}
+            className="border rounded-full "
+          />
+        </View>
+        <View className="home-balance-card ">
+          <Text className="home-balance-label ">Balance</Text>
+        </View>
       </View>
     </SafeAreaView>
   );
