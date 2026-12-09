@@ -1,6 +1,7 @@
+import { formatCurrency } from '@/lib/utils';
 import { Image, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { HOME_USER } from '../../../constants/data';
+import { HOME_BALANCE, HOME_USER } from '../../../constants/data';
 import { icons } from '../../../constants/icons';
 import image from '../../../constants/image';
 
@@ -26,6 +27,13 @@ export default function Index() {
         </View>
         <View className="home-balance-card ">
           <Text className="home-balance-label ">Balance</Text>
+
+          <View className="home-balance-row">
+            <Text className="home-balance-amount">
+              {formatCurrency(HOME_BALANCE.amount)}
+            </Text>
+            <Text className="home-balance-date"></Text>
+          </View>
         </View>
       </View>
     </SafeAreaView>
